@@ -33,14 +33,14 @@ export default function Toolbox() {
 
   return (
     <aside
-      className="fixed z-50 bottom-4 left-1/2 -translate-x-1/2 w-[92%] md:w-[420px] bg-background1/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl px-5 py-4 transition-all duration-300"
+      className="fixed z-50 bottom-4 left-1/2 -translate-x-1/2 w-[92%] md:w-[420px] bg-background1/70 backdrop-blur-2xl border border-glassBorder rounded-3xl shadow-2xl px-5 py-4 transition-all duration-300 hover:border-white/20"
       aria-label="Toolbox"
     >
       <div className="flex items-center justify-between mb-3">
         <h4 className="text-sm font-bold text-text1 tracking-wide">Toolbox</h4>
         <button
           onClick={() => setIsMinimized(!isMinimized)}
-          className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-white/10 transition-colors"
+          className="flex items-center justify-center w-8 h-8 rounded-xl hover:bg-white/10 transition-colors"
           aria-label={isMinimized ? "Expand toolbox" : "Minimize toolbox"}
         >
           {isMinimized ? (

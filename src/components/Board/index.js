@@ -26,7 +26,7 @@ export default function Board() {
       tempCanvas.width = canvas.width;
       tempCanvas.height = canvas.height;
 
-      tempContext.fillStyle = "white";
+      tempContext.fillStyle = "#0f0f14";
       tempContext.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
       tempContext.drawImage(canvas, 0, 0);
 
@@ -86,8 +86,8 @@ export default function Board() {
     canvas.style.height = height + 'px';
     context.scale(dpr, dpr);
 
-    // White background
-    context.fillStyle = '#ffffff';
+    // Dark background for drawing canvas
+    context.fillStyle = '#0f0f14';
     context.fillRect(0, 0, width, height);
 
     // Initialize history with blank white canvas
@@ -106,16 +106,12 @@ export default function Board() {
 
     const draw = (x, y) => {
       if (!shouldDraw.current) return;
-
       context.beginPath();
       context.moveTo(lastX, lastY);
-
       const cpx = (lastX + x) / 2;
       const cpy = (lastY + y) / 2;
-
       context.quadraticCurveTo(cpx, cpy, x, y);
       context.stroke();
-
       [lastX, lastY] = [x, y];
     };
 
@@ -131,7 +127,13 @@ export default function Board() {
     };
 
     const handleMouseDown = (e) => { e.preventDefault(); startDrawing(e.clientX, e.clientY); };
-    const handleMouseMove = (e) => { e.preventDefault(); draw(e.clientX, e.clientY); };
+    // Throttle mousemove for smoother drawing
+    let throttleTimer = null;
+    const throttledDraw = (e) => {
+      if (throttleTimer) return;
+      throttleTimer = setTimeout(() => { throttleTimer = null; draw(e.clientX, e.clientY); }, 8);
+    };
+    const handleMouseMove = (e) => { e.preventDefault(); throttledDraw(e); };
     const handleMouseUp = (e) => { e.preventDefault(); stopDrawing(); };
     const handleMouseOut = (e) => { e.preventDefault(); stopDrawing(); };
     const handleTouchStart = (e) => { e.preventDefault(); startDrawing(e.touches[0].clientX, e.touches[0].clientY); };
@@ -159,6 +161,7 @@ export default function Board() {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      if (throttleTimer) clearTimeout(throttleTimer);
       canvas.removeEventListener("mousedown", handleMouseDown);
       canvas.removeEventListener("mousemove", handleMouseMove);
       canvas.removeEventListener("mouseup", handleMouseUp);

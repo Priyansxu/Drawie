@@ -16,13 +16,13 @@ export default function Menu() {
   };
 
   const btnClass = (isActive) =>
-    `cursor-pointer flex justify-center items-center h-9 w-9 rounded-lg transition-all duration-200 ${
-      isActive ? "bg-text2 shadow-md scale-105" : "hover:bg-white/10 hover:scale-105"
+    `cursor-pointer flex justify-center items-center h-10 w-10 rounded-xl transition-all duration-200 ${
+      isActive ? "bg-text2/90 text-[#0f0f14] shadow-lg scale-105" : "hover:bg-white/10 hover:scale-105 text-text1"
     }`;
 
   return (
     <nav
-      className="absolute z-50 px-3 py-2 flex items-center gap-2 left-1/2 top-4 -translate-x-1/2 rounded-2xl border border-white/10 bg-background1/80 backdrop-blur-md shadow-xl"
+      className="absolute z-50 px-3 py-2.5 flex items-center gap-2 left-1/2 top-4 -translate-x-1/2 rounded-3xl border border-glassBorder bg-background1/70 backdrop-blur-2xl shadow-2xl"
       aria-label="Drawing tools"
     >
       <button
@@ -31,7 +31,7 @@ export default function Menu() {
         aria-label="Pencil"
         title="Pencil"
       >
-        <Pencil className="text-text1" size={18} strokeWidth={2} />
+        <Pencil size={18} strokeWidth={2} />
       </button>
 
       <button
@@ -40,10 +40,10 @@ export default function Menu() {
         aria-label="Eraser"
         title="Eraser"
       >
-        <Eraser className="text-text1" size={18} strokeWidth={2} />
+        <Eraser size={18} strokeWidth={2} />
       </button>
 
-      <div className="w-px h-5 bg-white/10 mx-0.5" />
+      <div className="w-px h-6 bg-white/10 mx-0.5" />
 
       <button
         className={btnClass(false)}
@@ -51,7 +51,7 @@ export default function Menu() {
         aria-label="Undo"
         title="Undo"
       >
-        <Undo className="text-text1" size={18} strokeWidth={2} />
+        <Undo size={18} strokeWidth={2} />
       </button>
 
       <button
@@ -60,7 +60,7 @@ export default function Menu() {
         aria-label="Redo"
         title="Redo"
       >
-        <Redo className="text-text1" size={18} strokeWidth={2} />
+        <Redo size={18} strokeWidth={2} />
       </button>
 
       <button
@@ -69,7 +69,7 @@ export default function Menu() {
         aria-label="Download"
         title="Download"
       >
-        <ArrowDownCircle className="text-text1" size={18} strokeWidth={2} />
+        <ArrowDownCircle size={18} strokeWidth={2} />
       </button>
     </nav>
   );
